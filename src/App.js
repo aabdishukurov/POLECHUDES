@@ -1,24 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
+import Header from "./components/Header";
+import BossRoute from "./pages/BossRoute/BossRoute";
+import Register from "./pages/Register";
+import Game from "./pages/Game";
+import Rules from "./pages/Rules";
+import Top from "./pages/Top";
+import Profile from "./pages/Profile";
 
 function App() {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const savedUser = localStorage.getItem("user");
+    if (savedUser) setUser(JSON.parse(savedUser));
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Header user={user} />
+      <Routes>
+        <Route path="/" element={<BossRoute user={user} />} />
+        
+        <Route path="/register" element={<Register setUser={setUser} />} />
+        <Route path="/game" element={<Game />} />
+        <Route path="/rules" element={<Rules />} />
+        <Route path="/top" element={<Top />} />
+        <Route path="/profile" element={<Profile user={user} setUser={setUser} />} />
+      </Routes>
+    </>
   );
 }
 
